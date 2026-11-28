@@ -2,7 +2,7 @@
 
 Keeps the existing scanner algorithm in app.py unchanged while adding:
 1. a minimum-price filter, and
-2. explicit inclusion of the latest NSE/BSE trading-session candle.
+2. explicit inclusion of the latest NSE trading-session candle.
 
 The latest session is determined from Yahoo's intraday feed rather than from
 calendar date alone. This matters after market close: at 00:30 IST on Tuesday,
@@ -36,7 +36,7 @@ def _today_label():
 
 
 def _latest_intraday_candle(sym, suffix, current_price):
-    """Recover the latest regular NSE/BSE trading-session candle.
+    """Recover the latest regular NSE trading-session candle.
 
     Do not assume that the calendar date is the trading date. When the market
     is closed after today's session, today's session is eligible. Before the
